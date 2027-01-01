@@ -20,7 +20,7 @@
 ### 01 · Baseline and one exported object
 
 - [ ] Pin the source revision from the [inventory](PARITY.md). Run its existing local checks with disposable data. Record failures separately from untested hosted paths. Capture invite, voice, reconnect and game timings on the same devices planned for release.
-- [ ] Build a native Blood health endpoint and a Wasm button that changes a value through a browser host. Run checks and tests from a clean checkout in CI.
+- [x] Build a native Blood health endpoint and a Wasm button that changes a value through a browser host. Run checks and tests from a clean checkout in CI.
 - [ ] Model one chai cup in Bloodshot. Export geometry, materials and a poster. Load it on iPhone Safari and Android Chrome, then disable WebGL and try the same control.
 - [x] Connect two anonymous test clients through a local transport. Prototype mic permission, a LiveKit test-room join and an accessible text field.
 

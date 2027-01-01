@@ -29,7 +29,7 @@ npm test
 git diff --exit-code -- public/cup.glb public/chai.wasm
 ```
 
-The clean setup and export reproduced both binaries byte-for-byte in a second directory. The build runs `blood check`, `blood lint` and `blood test` separately in the client and server packages. The JavaScript tests load the real Wasm and validate the GLB. Vite flags the large lazy chunks for Three.js and LiveKit. Measure load and memory on phones before increasing the scene budget.
+The clean setup and export reproduced both binaries byte-for-byte in a second directory and on the [GitHub Actions Ubuntu runner](https://github.com/mohith17/afterhours-blood/actions/runs/53143751089). The browser and voice checks passed on both machines. The build runs `blood check`, `blood lint` and `blood test` separately in the client and server packages. The JavaScript tests load the real Wasm and validate the GLB. Vite flags the large lazy chunks for Three.js and LiveKit. Measure load and memory on phones before increasing the scene budget.
 
 Start `npm run dev` in one terminal. In another run `CHROME_BIN=/path/to/chromium npm run smoke`. This uses Playwright with fake capture and SwiftShader. To refresh fallback images, run `npm run smoke -- --posters`, inspect `build/shots/poster*.webp` and copy the approved files to `public/`. Rebuild the standalone edition after changing art.
 
