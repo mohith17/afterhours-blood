@@ -1,0 +1,31 @@
+name: Rooftop checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: sudo apt-get update && sudo apt-get install -y clang-19 lld-19
+      - run: echo /usr/lib/llvm-19/bin >> "$GITHUB_PATH"
+      - run: npm ci
+      - run: npm run setup
+      - run: npm run model
+      - run: npm run build
+      - run: npm test
+      - run: git diff --exit-code -- public/cup.glb public/chai.wasm
+      - name: Verify the browser and the local voice table
+        run: |
+          node scripts/serve.mjs > /tmp/table.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl --retry 12 --retry-connrefused -fsS http://127.0.0.1:5173/api/health
+          CHROME_BIN=$(which google-chrome) npm run smoke
