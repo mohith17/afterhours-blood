@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Sprint plan](ROADMAP.md) · [Feature inventory](PARITY.md)
 
-**Concept brief · Original 3D assets still to be built**
+**Concept brief · [First cup exported](../public/cup.glb) · Full room and cast pending**
 
 Imagine a hand-built model of a rooftop apartment just after the rain. The parapet is dark green terrazzo, the cushions are quilted cotton and the city lights show up twice, once in the windows and once in little pools on the roof. From across the room, you can spot a friend’s seat by the small reading lamp glowing beside it. Up close, Mochi is pawing at a loose thread.
 

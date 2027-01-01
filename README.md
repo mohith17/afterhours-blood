@@ -1,12 +1,39 @@
 # AfterHours · Blood
 
-**Work in progress · Planning · 0 of 18 sprints complete**
+**Sprint 1 · Working prototype · Midnight Chai**
 
 A private rooftop for friends who said “one more round” an hour ago.
 
-Open an invite on your phone. Your friends are already on the roof, a little brass projector is warming up, and Mochi has stolen your seat. Tap the projector for a movie, pull up a chair for Mafia, or duck into a booth to talk. You can do all of it with the 3D view switched off.
+![Midnight Chai on the rooftop](docs/images/rooftop.png)
 
-This is the design for a new edition of [AfterHours](https://github.com/mohith17/nightfall-party). This repository contains the plan only. There is no runnable client, server, or model pack yet.
+Rotate a hand-modelled cup, switch between four glazes and finish your chai in four sips. Select **Voice table** in the local app to join another browser, muted by default. [See the phone layout](docs/images/phone.png) or [download the model](public/cup.glb).
+
+The first [AfterHours](https://github.com/mohith17/nightfall-party) prototype connects a native Blood probe, a Blood WebAssembly module, a Bloodshot model and local LiveKit audio. It has one shared test table. Invitations, game rooms, saved seats and the full house are future sprints.
+
+## Run the interactive cup
+
+Use Node.js 24 and npm. The model and Wasm are checked in.
+
+```sh
+npm ci
+npm run standalone
+```
+
+Open `build/Midnight-Chai.html` in a modern browser. This single file includes the model, fonts, artwork and sip logic. Voice and the native probe require the local stack. With WebGL 2 off, the still view keeps the sip controls.
+
+## Run the local stack
+
+On Linux x86-64 with Clang 19, wasm-ld 19, curl, tar and sha256sum on PATH, run the following after `npm ci`.
+
+```sh
+npm run setup
+npm run model
+npm run dev
+```
+
+Open [127.0.0.1:5173](http://127.0.0.1:5173) in two tabs on the same computer. Use headphones. Pick two nicknames, join the voice table and unmute one at a time. Closing the panel keeps the call active. **Leave table** disconnects. Stop the local stack with Ctrl+C.
+
+See [Sprint 1 results and test instructions](docs/SPRINT-1.md) for setup details, measurement limits and the remaining hardware checks.
 
 ## Start here
 

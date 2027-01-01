@@ -1,0 +1,48 @@
+namespace rooftop
+
+/// Only the loopback health probe speaks this tiny, single-request protocol.
+priv fn healthy(request: [u8]) -> bool {
+    std.bytes.starts_with(request, b"GET /health HTTP/1.1\r\n")
+        || std.bytes.starts_with(request, b"GET /health HTTP/1.0\r\n")
+}
+
+priv fn serve(peer: std.os.Fd) needs { std.sys.Net, std.sys.Poll, std.sys.Clock } fails { std.sys.IoError } {
+    let poller = std.sys.Poll.open()?
+    defer { std.sys.Poll.close(mut poller) ?? () }
+    std.sys.Poll.register_fd(mut poller, peer.borrow(), std.sys.Token { raw: 1 }, std.sys.Interest.of(.Readable))?
+    let events: Vec<std.sys.PollEvent> = []
+    let deadline = std.sys.Clock.now() + 2_000_000_000
+    let buf = std.bytes.Bytes.new()
+    while buf.len() < 4096 {
+        let now = std.sys.Clock.now()
+        if now >= deadline { return }
+        if std.sys.Poll.wait(mut poller, mut events, .Some(deadline - now))? == 0 { return }
+        let remaining = 4096 - buf.len()
+        if std.sys.Net.recv_upto(peer, mut buf, remaining)? == 0 { return }
+        if std.bytes.find(buf.view_of(), 0, buf.len(), b"\r\n\r\n") < buf.len() {
+            if healthy(buf.view_of()) {
+                std.sys.Net.send(peer, b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n{\"ok\":true,\"runtime\":\"blood\"}")?
+            } else {
+                std.sys.Net.send(peer, b"HTTP/1.1 404 Not Found\r\nConnection: close\r\nContent-Length: 0\r\n\r\n")?
+            }
+            return
+        }
+    }
+}
+
+pub fn main() needs { std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Stdio } fails { std.sys.IoError } {
+    let listener = std.sys.Net.listen(std.sys.SocketAddr.localhost(4100), std.sys.ListenOptions { backlog: 16 })?
+    defer { std.sys.Net.close(move listener) ?? () }
+    std.sys.Stdio.write_out("Blood ready at http://127.0.0.1:4100/health\n")?
+    loop {
+        let peer = std.sys.Net.accept(listener)?
+        defer { std.sys.Net.close(move peer) ?? () }
+        serve(peer) catch { std.sys.IoError { .. } => std.sys.Stdio.write_out("Probe disconnected\n")? }
+    }
+}
+
+test "only an exact health request qualifies" {
+    assert healthy(b"GET /health HTTP/1.1\r\n\r\n")
+    assert !healthy(b"GET /healthz HTTP/1.1\r\n\r\n")
+    assert !healthy(b"POST /health HTTP/1.1\r\n\r\n")
+}

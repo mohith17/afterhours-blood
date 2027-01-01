@@ -1,0 +1,5 @@
+Package {
+    name: "chai"
+    version: "0.1.0"
+    ffi: Ffi { symbols: ["chai_*"] }
+}

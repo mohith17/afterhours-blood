@@ -1,0 +1,6 @@
+Package {
+    name: "rooftop"
+    version: "0.1.0"
+    entry: "rooftop.main"
+    caps: [.Net, .Clock, .Stdio]
+}

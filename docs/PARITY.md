@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Sprint plan](ROADMAP.md) · [3D art direction](ART.md)
 
-Reference build [mohith17/nightfall-party at 5d10d92](https://github.com/mohith17/nightfall-party/tree/5d10d92aeead22f99cc62f0180f3d3581f35d1c9). This inventory comes from source inspection. The checks below are pending. Mark a row complete only with a linked test or device result. Document any deliberate behaviour change beside it.
+Reference build [mohith17/nightfall-party at 5d10d92](https://github.com/mohith17/nightfall-party/tree/5d10d92aeead22f99cc62f0180f3d3581f35d1c9). This inventory comes from source inspection. [Sprint 1](SPRINT-1.md) established the reference baseline. Full replacement checks are pending. Mark a row complete only with a linked test or device result. Document any deliberate behaviour change beside it.
 
 ## Routes and boundaries
 

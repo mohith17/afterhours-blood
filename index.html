@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101121" />
+    <meta
+      name="description"
+      content="A hand-modelled cup of chai on the AfterHours rooftop. Turn the cup, change the glaze and share a voice table."
+    />
+    <title>Midnight Chai · AfterHours</title>
+    <link rel="icon" href="/moon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      style="display: none"
+      aria-hidden="true"
+    >
+      <symbol id="spark" viewBox="0 0 24 24">
+        <path
+          d="M12 0Q13 11 22 12Q13 13 12 24Q11 13 2 12Q11 11 12 0"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+      <symbol id="cup" viewBox="0 0 24 24">
+        <path
+          d="M3 8h15v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7zM18 9h1a3 3 0 1 1-1 6M6 2v2m5-2v2m5-2v2M2 22h18"
+        />
+      </symbol>
+      <symbol id="headset" viewBox="0 0 24 24">
+        <path
+          d="M3 14v-2a9 9 0 0 1 18 0v2M3 14q0-2 2-2h2v9H5q-2 0-2-2zM21 14q0-2-2-2h-2v9h2q2 0 2-2z"
+        />
+      </symbol>
+      <symbol id="turn" viewBox="0 0 24 24">
+        <path
+          d="M7 8C0 9 0 15 10 16h4m-3-3 3 3-3 3m6-3c7-1 7-7-3-8h-4m3-3-3 3 3 3"
+        />
+      </symbol>
+      <symbol id="reset-icon" viewBox="0 0 24 24">
+        <path d="M3 11a9 9 0 1 1 3 8M3 4v7h7" />
+      </symbol>
+      <symbol id="info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5m0-9v.5" />
+      </symbol>
+    </svg>
+    <div class="world">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <header>
+        <div class="brand">
+          <img src="/moon.svg" width="36" alt="" />AfterHours
+        </div>
+        <nav aria-label="Rooftop">
+          <button
+            id="about"
+            aria-label="About this scene"
+            title="About this scene"
+          >
+            <svg><use href="#info" /></svg>
+          </button>
+          <button id="voice" class="pill">
+            <svg><use href="#headset" /></svg><span>Voice table</span>
+          </button>
+        </nav>
+      </header>
+      <main>
+        <div class="intro">
+          <div class="kicker"><i></i>Rooftop collection <span>/</span> 01</div>
+          <h1>
+            Midnight<br /><em>Chai</em><svg><use href="#spark" /></svg
+            ><svg><use href="#spark" /></svg>
+          </h1>
+          <p>
+            Spiced chai, a quiet rooftop and a city that never quite sleeps.
+          </p>
+        </div>
+        <section id="stage" aria-label="Cup viewer">
+          <div id="shadow"></div>
+          <div id="object">
+            <img
+              id="poster"
+              alt="Glazed chai cup with a gold crescent moon, stars and a porcelain saucer"
+              src="/poster.webp"
+            />
+            <canvas
+              id="model"
+              role="slider"
+              aria-label="Rotate cup"
+              tabindex="0"
+              aria-valuemin="-180"
+              aria-valuemax="180"
+              aria-valuenow="0"
+              hidden
+            ></canvas>
+            <div id="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div id="tools" hidden>
+            <svg><use href="#turn" /></svg><span>Drag to rotate</span
+            ><button id="reset" title="Reset view" aria-label="Reset view">
+              <svg><use href="#reset-icon" /></svg>
+            </button>
+          </div>
+          <span id="still" hidden>Still view</span>
+        </section>
+        <div class="controls">
+          <div class="colors" role="group" aria-label="Choose a glaze">
+            <button
+              style="--color: #248e8e"
+              title="Jade"
+              aria-label="Jade"
+              aria-pressed="true"
+            ></button>
+            <button
+              style="--color: #7f70bd"
+              title="Iris"
+              aria-label="Iris"
+              aria-pressed="false"
+            ></button>
+            <button
+              style="--color: #c6655b"
+              title="Terracotta"
+              aria-label="Terracotta"
+              aria-pressed="false"
+            ></button>
+            <button
+              style="--color: #f1dab1"
+              title="Ivory"
+              aria-label="Ivory"
+              aria-pressed="false"
+            ></button>
+            <span id="finish">Jade glaze</span>
+          </div>
+          <div class="action">
+            <button id="sip" disabled>
+              <svg><use href="#cup" /></svg><span>Take a sip</span>
+            </button>
+            <div id="meter" role="status">
+              <div aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <span>4 sips left</span>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer>
+        <span><i></i> <span id="mode">Rooftop</span></span
+        ><button id="details">
+          Scene details
+          <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
+        </button>
+      </footer>
+    </div>
+    <dialog id="notes" aria-labelledby="notes-title">
+      <form method="dialog"><button aria-label="Close details">×</button></form>
+      <div class="kicker">Object 01</div>
+      <h2 id="notes-title">Midnight Chai</h2>
+      <p>
+        This cup began as a line drawn in Blood. Bloodshot spun the line into
+        porcelain, bent a handle around it and wrapped the glaze in a little
+        night sky.
+      </p>
+      <dl>
+        <dt>Model</dt>
+        <dd>Bloodshot 0.1.2</dd>
+        <dt>Cup controls</dt>
+        <dd id="runtime">Loading…</dd>
+        <dt>Renderer</dt>
+        <dd id="graphics">Still view</dd>
+        <dt>Local server</dt>
+        <dd id="health">Checking…</dd>
+      </dl>
+      <p>
+        Drag the cup or use the left and right arrow keys. Press Home to reset.
+      </p>
+      <a href="/cup.glb" download="midnight-chai.glb">Download 3D model ↓</a>
+    </dialog>
+    <dialog id="table" aria-labelledby="table-title">
+      <form method="dialog">
+        <button aria-label="Close voice panel">×</button>
+      </form>
+      <div class="kicker">AfterHours</div>
+      <h2 id="table-title">Voice table</h2>
+      <p id="voice-note">
+        Join the shared local test table. Your microphone starts off. Everyone
+        at this table can hear you when you unmute.
+      </p>
+      <form id="join">
+        <label for="name">Display name</label
+        ><input
+          id="name"
+          autocomplete="off"
+          maxlength="24"
+          required
+          placeholder="Your nickname"
+        /><button class="primary">Join muted</button>
+      </form>
+      <div id="call" hidden>
+        <ul id="people"></ul>
+        <button class="primary" id="mic">Unmute</button
+        ><button id="leave">Leave table</button>
+      </div>
+      <p id="status" role="status"></p>
+    </dialog>
+    <script type="module" src="/web/main.js"></script>
+  </body>
+</html>

@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Art direction](ART.md) · [Feature inventory](PARITY.md)
 
-**Next up · Sprint 1.** Use two-week planning windows as a starting point. Eighteen windows would be 36 weeks for a team able to work on engineering and art in parallel. Re-estimate after the first export and again after the first playable build. A solo build may need to split the larger sprints. Each sprint below ends with a demonstration.
+**Sprint 1 · [Prototype and verification results](SPRINT-1.md).** Use two-week planning windows as a starting point. Eighteen windows would be 36 weeks for a team able to work on engineering and art in parallel. Re-estimate after the first export and again after the first playable build. A solo build may need to split the larger sprints. Each sprint below ends with a demonstration.
 
 ## Technical decisions to prove first
 
@@ -22,7 +22,7 @@
 - [ ] Pin the source revision from the [inventory](PARITY.md). Run its existing local checks with disposable data. Record failures separately from untested hosted paths. Capture invite, voice, reconnect and game timings on the same devices planned for release.
 - [ ] Build a native Blood health endpoint and a Wasm button that changes a value through a browser host. Run checks and tests from a clean checkout in CI.
 - [ ] Model one chai cup in Bloodshot. Export geometry, materials and a poster. Load it on iPhone Safari and Android Chrome, then disable WebGL and try the same control.
-- [ ] Connect two anonymous test clients through a local transport. Prototype mic permission, a LiveKit test-room join and an accessible text field.
+- [x] Connect two anonymous test clients through a local transport. Prototype mic permission, a LiveKit test-room join and an accessible text field.
 
 **Exit** — Record versions, transfer sizes, timings, screenshots and adapter decisions. A second developer can repeat the demo. Resolve unsupported browser or toolchain paths before producing the asset library.
 

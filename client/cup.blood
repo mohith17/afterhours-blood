@@ -1,0 +1,30 @@
+namespace chai
+
+/// Each cup holds four sips. Pressing the action on an empty cup refills it.
+@export("chai_sip")
+pub fn sip(level: i32) -> i32 {
+    if level <= 0 || level > 4 { 4 } else { level - 1 }
+}
+
+/// Surface height in millimetres, measured from the saucer base.
+@export("chai_height")
+pub fn height(level: i32) -> i32 {
+    match level {
+        1 => 32
+        2 => 46
+        3 => 59
+        4 => 71
+        _ => 0
+    }
+}
+
+test "a cup empties and refills" {
+    let level = 4
+    for _ in 0..4 {
+        assert height(sip(level)) < height(level)
+        level = sip(level)
+    }
+    assert level == 0
+    assert sip(level) == 4
+    assert sip(-1) == 4 && sip(5) == 4
+}

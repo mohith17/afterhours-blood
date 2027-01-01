@@ -1,0 +1,112 @@
+/// Moonlit Chai. Dimensions in millimetres, exported in metres, Y up.
+/// Geometry and GLB serialization use the pure core of Bloodshot 0.1.2.
+namespace bloodshot.cup
+
+priv fn pt(r: f32, y: f32) -> bloodshot.Profile3D {
+    bloodshot.profile3d(r, y)
+}
+
+priv fn knot(x: f32, y: f32, radius: f32) -> bloodshot.Sweep3D {
+    bloodshot.section3d(bloodshot.v3(x,y,0.0), radius, radius * 0.87)
+}
+
+priv fn loop_handle() -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D {}
+    m.sweep([
+        knot(45.0, 65.0, 6.2), knot(53.0, 67.0, 5.4), knot(65.0, 68.0, 4.9),
+        knot(72.0, 60.0, 4.6), knot(70.0, 47.0, 4.4), knot(58.0, 35.0, 4.0),
+        knot(49.0, 31.0, 4.2), knot(41.0, 31.0, 5.9)
+    ], bloodshot.v3(0.0, 0.0, 1.0), 10, 3)
+    m
+}
+
+/// Wrap the gold inlay around the slightly tapered wall.
+priv fn enamel(mut m: bloodshot.Mesh3D, x: f32, y: f32) {
+    let angle = x / 47.0
+    let radius = 46.35 + (y - 41.0) / 18.0
+    let a = std.f32.sin(angle)
+    let b = std.f32.cos(angle)
+    m.vertex(bloodshot.v3(radius*a, y, radius*b), bloodshot.v3(a,-0.055,b).unit(), 0.0, 0.0)
+}
+
+priv fn star(mut m: bloodshot.Mesh3D, x: f32, y: f32, size: f32) {
+    let base = m.positions.len()
+    enamel(mut m, x, y)
+    for i in 0..8u64 {
+        let a = i.to_f32() * std.f32.TAU / 8.0
+        let r = if i % 2 == 0 { size } else { size * 0.30 }
+        enamel(mut m, x + 0.74*r*std.f32.cos(a), y + r*std.f32.sin(a))
+    }
+    for i in 0..8u64 { m.triangle(base, base+1+i, base+1+(i+1)%8) }
+}
+
+priv fn night() -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D {}
+    // A tilted crescent from two arcs with common tips.
+    for i in 0..=32u64 {
+        let a = i.to_f32() * std.f32.TAU / 32.0 - std.f32.PI
+        let y = 13.6 * std.f32.sin(a * 0.5)
+        let w = std.f32.cos(a * 0.5)
+        let x = -13.6 * w
+        let inner = 6.0*w*w
+        enamel(mut m, x*0.92 - y*0.39, 52.0 + y*0.92 + x*0.39)
+        let q = x + inner + 2.8*w
+        enamel(mut m, q*0.92 - y*0.39, 52.0 + y*0.92 + q*0.39)
+        if i > 0 {
+            let k = (i-1)*2
+            if i > 1 { m.triangle(k,k+1,k+2) }
+            if i < 32 { m.triangle(k+1,k+3,k+2) }
+        }
+    }
+    star(mut m, 3.0, 54.0, 4.5)
+    star(mut m, 10.0, 60.0, 2.1)
+    star(mut m, 14.0, 48.0, 1.8)
+    for i in 0..14u64 {
+        let x = 23.0 + i.to_f32()*19.0
+        star(mut m, x, 53.0, if i % 3 == 0 { 4.3 } else { 2.4 })
+        star(mut m, x+6.0, 63.0, 1.3)
+        star(mut m, x-4.0, 41.8, 1.2)
+    }
+    m
+}
+
+priv fn part(mut g: bloodshot.Geometry3D, mut s: bloodshot.Scene3D, name: str, move mesh: bloodshot.Mesh3D, finish: bloodshot.Material3D) {
+    let world = bloodshot.Transform3D.at(bloodshot.v3(0.0,0.0,0.0)).scaled(0.001,0.001,0.001)
+    s.instance(g.add(move mesh), world, finish)
+    s.set_instance_name(name)
+}
+
+pub fn main() needs { std.sys.Fs } fails { std.sys.IoError, bloodshot.Error } {
+    let g = bloodshot.Geometry3D {}
+    let s = bloodshot.Scene3D {}
+    s.begin(bloodshot.Camera3D {
+        eye: bloodshot.v3(0.0, 1.0, 4.0), target: bloodshot.v3(0.0, 0.0, 0.0)
+        fov_y_deg: 40.0, focus_distance: 4.0
+    }, bloodshot.Trace3D {})
+    let glaze = bloodshot.Material3D { albedo: bloodshot.v3(0.018,0.177,0.19), roughness: 0.27, clearcoat: 0.5 }
+    let gold = bloodshot.Material3D { albedo: bloodshot.v3(1.0,0.57,0.16), metallic: 0.62, roughness: 0.28 }
+    let cream = bloodshot.Material3D { albedo: bloodshot.v3(0.94,0.77,0.55), roughness: 0.26 }
+    let tea = bloodshot.Material3D { albedo: bloodshot.v3(0.64,0.23,0.061), roughness: 0.18 }
+    part(mut g, mut s, "Saucer", bloodshot.Mesh3D.lathe([
+        pt(0.0,1.5),pt(39.0,1.5),pt(40.0,0.0),pt(44.0,0.0),pt(45.0,2.0),
+        pt(60.0,4.0),pt(79.0,10.5),pt(81.0,13.0),pt(80.5,14.6),pt(78.5,15.0),
+        pt(61.0,9.5),pt(39.0,6.0),pt(0.0,6.0)
+    ],48), cream)
+    part(mut g, mut s, "Bowl", bloodshot.Mesh3D.lathe([
+        pt(0.0,8.0),pt(26.0,8.0),pt(27.0,6.0),pt(31.0,6.0),pt(32.0,12.0),
+        pt(37.0,15.0),pt(42.0,21.0),pt(45.0,29.0),pt(46.0,41.0),pt(48.0,77.0),
+        pt(48.0,79.0),pt(46.0,80.0),pt(44.0,78.0),pt(42.0,39.0),pt(40.0,28.0),
+        pt(34.0,19.0),pt(26.0,15.0),pt(0.0,15.0)
+    ],48), glaze)
+    part(mut g, mut s, "Handle", loop_handle(), glaze)
+    part(mut g, mut s, "Constellation", night(), gold)
+    part(mut g, mut s, "Lip", bloodshot.Mesh3D.lathe([
+        pt(48.1,76.8),pt(48.2,79.0),pt(46.0,80.3),pt(43.9,78.0),pt(43.9,76.8)
+    ],48), gold)
+    part(mut g, mut s, "Foot", bloodshot.Mesh3D.lathe([pt(31.2,6.0),pt(32.4,12.0)],48), gold)
+    part(mut g, mut s, "Belt", bloodshot.Mesh3D.lathe([pt(45.4,31.0),pt(45.6,32.5)],48), gold)
+    part(mut g, mut s, "Gilt", bloodshot.Mesh3D.lathe([pt(79.5,14.98),pt(77.0,14.7)],48), gold)
+    part(mut g, mut s, "Chai", bloodshot.Mesh3D.lathe([pt(44.0,71.7),pt(43.0,71.0),pt(0.0,71.0)],48), tea)
+    let bytes = bloodshot.export_scene_glb(g,s)?
+    std.sys.Fs.write_atomic("cup.glb", bytes)?
+}

@@ -1,0 +1,7 @@
+.blood/
+.tools/
+node_modules/
+dist/
+build/
+.env*
+*.log

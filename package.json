@@ -1,0 +1,32 @@
+{
+  "name": "afterhours-blood",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "model": "bash scripts/model.sh",
+    "compile": "bash scripts/compile.sh",
+    "dev": "npm run compile && node scripts/serve.mjs",
+    "build": "npm run compile && vite build",
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "standalone": "node scripts/standalone.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "6.0.2",
+    "@fontsource/instrument-serif": "6.0.1",
+    "livekit-client": "2.26.3",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "gltf-validator": "2.0.0-dev.3.10",
+    "livekit-server-sdk": "2.21.0",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "vite": "8.4.6"
+  }
+}
